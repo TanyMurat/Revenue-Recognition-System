@@ -11,6 +11,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.example.revenuerecognitionsystem.model.address.Address;
 
+import java.time.LocalDate;
+
 @Entity
 @Getter
 @Table(name = "individual")

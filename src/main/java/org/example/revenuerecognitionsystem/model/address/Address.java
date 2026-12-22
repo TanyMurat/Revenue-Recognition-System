@@ -24,12 +24,11 @@ public class Address {
     @Column(nullable = false,name ="house_number",length = 10)
     private String number;
 
-    @ManyToOne(fetch = FetchType.LAZY,optional = false)
-    @JoinColumn(name = "city_id",nullable = false)
-    private City city;
+    @Column(nullable = false, length = 50)
+    private String city;
 
 
-    public Address(String street, String number, City city) {
+    public Address(String street, String number, String city) {
         this.street = street;
         this.number = number;
         this.city = city;

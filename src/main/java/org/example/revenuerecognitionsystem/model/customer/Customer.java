@@ -8,6 +8,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.example.revenuerecognitionsystem.model.address.Address;
 
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "customer")
 @Inheritance(strategy = InheritanceType.JOINED)
@@ -35,11 +37,22 @@ public abstract class Customer {
     @JoinColumn(name = "address_id")
     private Address address;
 
+
+    @Column(name = "deleted_date")
+    private LocalDate deletedDate;
+
+
     protected Customer(String email, String phoneNumber, Address address) {
         this.email = email;
         this.phoneNumber = phoneNumber;
         this.address = address;
     }
+
+
+
+
+
+
 
 
 
