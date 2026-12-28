@@ -34,7 +34,7 @@ public  class CustomerMapper {
         return new IndividualResponse(
                 individual.getId(),
                 individual.getFirstName(),
-                individual.getFirstName(),
+                individual.getLastName(),
                 individual.getPesel(),
                 individual.getEmail(),
                 individual.getPhoneNumber(),
@@ -70,6 +70,9 @@ public  class CustomerMapper {
                         company.getAddress().getNumber(),company.getAddress().getCity())
         );
     }
+
+
+
 
 
 

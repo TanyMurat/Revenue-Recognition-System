@@ -18,8 +18,8 @@ import java.util.List;
 @Entity
 @Getter
 @Setter
-@Table(name = "contact")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Table(name = "contract")
 public class Contract {
 
     @Id

@@ -38,8 +38,6 @@ public abstract class Customer {
     private Address address;
 
 
-    @Column(name = "deleted_date")
-    private LocalDate deletedDate;
 
 
     protected Customer(String email, String phoneNumber, Address address) {

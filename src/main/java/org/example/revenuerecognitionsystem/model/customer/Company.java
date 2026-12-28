@@ -5,6 +5,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.example.revenuerecognitionsystem.exception.CompanyDeletionException;
 import org.example.revenuerecognitionsystem.model.address.Address;
 
 import java.time.LocalDate;

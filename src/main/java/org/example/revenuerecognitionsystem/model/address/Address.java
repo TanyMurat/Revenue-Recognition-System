@@ -12,6 +12,10 @@ import lombok.Setter;
 @Table(name = "address")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Address {
+
+
+    private static final String DELETED = "DELETED";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -32,6 +36,12 @@ public class Address {
         this.street = street;
         this.number = number;
         this.city = city;
+    }
+
+    public void softDelete() {
+        this.street = DELETED;
+        this.number = DELETED;
+        this.city = DELETED;
     }
 
 }

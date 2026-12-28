@@ -17,7 +17,7 @@ public record CreateCompanyRequest(
         String email,
 
         @NotBlank
-        @Pattern(regexp = "\\+?\\d{9,15}", message = "Phone number must have 9-15 digits")
+        @Pattern(regexp = "\\+[1-9]\\d{8,14}", message = "Phone number must have 9-15 digits")
         String phoneNumber,
 
         @NotNull @Valid

@@ -20,6 +20,10 @@ import java.time.LocalDate;
 @PrimaryKeyJoinColumn(name = "customer_id")
 public class Individual extends Customer{
 
+
+    private static final String DELETED = "DELETED";
+
+
     @Setter
     @Column(name = "first_name",nullable = false,length = 50)
     private String firstName;
@@ -34,6 +38,14 @@ public class Individual extends Customer{
     private String pesel;
 
 
+    @Column(name = "deleted_date")
+    private LocalDate deletedDate;
+
+
+    public void markAsDeleted() {
+        this.deletedDate = LocalDate.now();
+    }
+
     public Individual(String firstName, String lastName, String pesel,
                       String email, String phoneNumber, Address address) {
         super(email, phoneNumber, address);
@@ -41,6 +53,20 @@ public class Individual extends Customer{
         this.lastName = lastName;
         this.pesel = pesel;
     }
+
+
+    public void softDelete() {
+        if (getDeletedDate() != null) {
+            throw new IllegalStateException("Customer is already deleted");
+        }
+        this.firstName = "DELETED";
+        this.lastName = "DELETED";
+        setEmail("DELETED");
+        setPhoneNumber("DELETED");
+        getAddress().softDelete();
+        markAsDeleted();
+    }
+
 
 
 

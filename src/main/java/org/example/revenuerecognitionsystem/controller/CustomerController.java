@@ -2,10 +2,7 @@ package org.example.revenuerecognitionsystem.controller;
 
 
 import jakarta.validation.Valid;
-import org.example.revenuerecognitionsystem.dto.customer.CompanyResponse;
-import org.example.revenuerecognitionsystem.dto.customer.CreateCompanyRequest;
-import org.example.revenuerecognitionsystem.dto.customer.CreateIndividualRequest;
-import org.example.revenuerecognitionsystem.dto.customer.IndividualResponse;
+import org.example.revenuerecognitionsystem.dto.customer.*;
 import org.example.revenuerecognitionsystem.service.CustomerService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +16,7 @@ import java.net.URI;
 public class CustomerController {
 
 
-    private CustomerService customerService;
+    private final CustomerService customerService;
 
 
     public CustomerController(CustomerService customerService)
@@ -42,9 +39,35 @@ public class CustomerController {
     {
         CompanyResponse response = customerService.createCompany(companyRequest);
 
-        return ResponseEntity.created(URI.create("api/companies/" + response.id())).body(response);
+        return ResponseEntity.created(URI.create("/api/customers/" + response.id())).body(response);
 
     }
+
+    @PatchMapping("/individuals/{id}")
+    public ResponseEntity<IndividualResponse> updateIndividual(@PathVariable Long id,
+                                                               @Valid @RequestBody
+                                                               UpdateIndividualRequest updateIndividualRequest)
+    {
+
+        IndividualResponse response = customerService.updateIndividual(id,updateIndividualRequest);
+
+
+        return ResponseEntity.ok(response);
+
+    }
+
+
+    @PatchMapping("/companies{id}")
+    public ResponseEntity<CompanyResponse> updateCompany(@PathVariable Long id,
+                                                         @Valid @RequestBody
+                                                         UpdateCompanyRequest companyRequest)
+    {
+        CompanyResponse response = customerService.updateCompany(id,companyRequest);
+
+        return ResponseEntity.ok(response);
+    }
+
+
 
 
 

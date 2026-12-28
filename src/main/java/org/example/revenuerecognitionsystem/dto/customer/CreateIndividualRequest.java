@@ -10,7 +10,7 @@ public record CreateIndividualRequest(
         @NotBlank @Size(max = 50) String lastName,
         @NotBlank @Pattern(regexp = "\\d{11}", message = "PESEL must be exactly 11 digits!") String pesel,
         @NotBlank @Email @Size(max = 100) String email,
-        @NotBlank @Pattern(regexp = "\\+?\\d{9,15}", message = "Phone number must have 9-15 digits")
+        @NotBlank @Pattern(regexp = "\\+[1-9]\\d{8,14}", message = "Phone number must have 9-15 digits")
         String phoneNumber,
 
         @NotNull @Valid
