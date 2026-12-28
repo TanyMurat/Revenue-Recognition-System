@@ -67,6 +67,13 @@ public class CustomerController {
         return ResponseEntity.ok(response);
     }
 
+    @DeleteMapping("/individuals/{id}")
+    public ResponseEntity<Void> deleteCustomer(@PathVariable Long id)
+    {
+        customerService.deleteIndividualCustomer(id);
+        return ResponseEntity.noContent().build();
+    }
+
 
 
 

@@ -9,6 +9,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.example.revenuerecognitionsystem.exception.NotFoundException;
 import org.example.revenuerecognitionsystem.model.address.Address;
 
 import java.time.LocalDate;
@@ -56,8 +57,9 @@ public class Individual extends Customer{
 
 
     public void softDelete() {
-        if (getDeletedDate() != null) {
-            throw new IllegalStateException("Customer is already deleted");
+        if (deletedDate != null) {
+            throw new NotFoundException(
+                    "Individual with id: " + getId() + " has already been deleted!");
         }
         this.firstName = "DELETED";
         this.lastName = "DELETED";

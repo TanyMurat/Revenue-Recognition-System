@@ -130,6 +130,22 @@ public class CustomerService {
     }
 
 
+    @Transactional
+    public void deleteIndividualCustomer(Long Id)
+    {
+        Individual individual = customerRepository.findIndividualById(Id).
+                orElseThrow(() -> new NotFoundException("Individual with id: " + Id + " not found!"));
+
+
+
+        individual.softDelete();
+
+    }
+
+
+
+
+
 
 
 
